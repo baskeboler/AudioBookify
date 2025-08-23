@@ -5,7 +5,6 @@ import path from 'path';
 import fs from 'fs';
 import Stripe from "stripe";
 import { storage } from "./storage";
-import { setupAuth, isAuthenticated } from "./replitAuth";
 import { PDFProcessor } from "./services/pdfProcessor";
 import { OpenAIService, type VoiceOption } from "./services/openaiService";
 import { VideoGenerator } from "./services/videoGenerator";
@@ -43,9 +42,12 @@ const upload = multer({
   },
 });
 
+const isAuthenticated = (req: any, _res: any, next: any) => {
+  req.user = { claims: { sub: "guest" } };
+  next();
+};
+
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Auth middleware
-  await setupAuth(app);
 
   // Auth routes
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {

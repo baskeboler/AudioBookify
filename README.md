@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a full-stack web application that converts PDF documents into audiobooks using AI-powered text-to-speech technology. Users can upload PDF files, which are processed to extract text, converted to audio using OpenAI's TTS service, and optionally rendered as MP4 videos. The application includes user authentication via Replit Auth, subscription management through Stripe, and a modern React frontend built with shadcn/ui components.
+This is a full-stack web application that converts PDF documents into audiobooks using AI-powered text-to-speech technology. Users can upload PDF files, which are processed to extract text, converted to audio using OpenAI's TTS service, and optionally rendered as MP4 videos. The application includes subscription management through Stripe and a modern React frontend built with shadcn/ui components.
 
 ## User Preferences
 
@@ -23,14 +23,14 @@ Preferred communication style: Simple, everyday language.
 - **Language**: TypeScript with ES modules
 - **Database ORM**: Drizzle ORM with PostgreSQL dialect
 - **File Processing**: Multer for file uploads, pdf-parse for PDF text extraction
-- **Authentication**: Passport.js with OpenID Connect strategy for Replit Auth
+- **Authentication**: (authentication disabled; implement as needed)
 - **Session Management**: Express sessions stored in PostgreSQL using connect-pg-simple
 
 ### Database Schema
 - **Users Table**: Stores user profiles with Stripe customer/subscription IDs
 - **Audiobooks Table**: Contains PDF metadata, file paths, processing status, and audio/video output paths
 - **Listening Progress Table**: Tracks user progress through audiobooks
-- **Sessions Table**: Required for Replit Auth session persistence
+- **Sessions Table**: Stores session data
 
 ### PDF Processing Pipeline
 1. **Upload & Validation**: PDF files uploaded via multipart form data with size/type validation
@@ -40,10 +40,7 @@ Preferred communication style: Simple, everyday language.
 5. **Video Creation**: Optionally combines audio chunks and creates MP4 files using FFmpeg
 
 ### Authentication & Authorization
-- **Provider**: Replit's OpenID Connect authentication
-- **Session Storage**: PostgreSQL-backed sessions with configurable TTL
-- **User Management**: Automatic user creation/updates on successful authentication
-- **Route Protection**: Middleware-based authentication checks for API endpoints
+Authentication is currently disabled. All API endpoints are accessible without authentication.
 
 ### Payment Processing
 - **Provider**: Stripe for subscription billing
@@ -61,7 +58,6 @@ Preferred communication style: Simple, everyday language.
 
 ### Core Services
 - **Database**: PostgreSQL (configured via DATABASE_URL environment variable)
-- **Authentication**: Replit OpenID Connect service
 - **AI/ML**: OpenAI API for text-to-speech conversion
 - **Payments**: Stripe for subscription billing and payment processing
 
@@ -85,5 +81,3 @@ Preferred communication style: Simple, everyday language.
 - `STRIPE_SECRET_KEY`: Stripe secret key for payment processing
 - `VITE_STRIPE_PUBLIC_KEY`: Stripe publishable key for frontend
 - `SESSION_SECRET`: Secret for session encryption
-- `REPL_ID`: Replit environment identifier
-- `ISSUER_URL`: OpenID Connect issuer URL
